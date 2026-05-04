@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --gos-bg: #06060d;
+  --gos-cyan: #00f0ff;
+  --gos-magenta: #ff00aa;
+  --gos-lime: #b8ff00;
+}
+
+@theme inline {
+  --font-orbitron: var(--font-orbitron), ui-sans-serif, system-ui;
+  --font-share-mono: var(--font-share-mono), ui-monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-neon-flicker,
+  .animate-neon-pulse,
+  .animate-screen-glitch,
+  .animate-chromatic-text {
+    animation: none !important;
+  }
+}
+
+body {
+  background: var(--gos-bg);
+  color: #e8f4ff;
+  font-family: var(--font-share-mono), ui-monospace, monospace;
+}
+
+@keyframes neon-flicker {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  45% {
+    filter: brightness(1.08);
+  }
+  50% {
+    filter: brightness(0.92);
+  }
+  55% {
+    filter: brightness(1.06);
+  }
+}
+
+.animate-neon-flicker {
+  animation: neon-flicker 3.2s ease-in-out infinite;
+}
+
+@keyframes neon-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 22px rgba(0, 240, 255, 0.65),
+      0 0 40px rgba(255, 0, 170, 0.25);
+  }
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes screen-glitch {
+  0%,
+  92%,
+  100% {
+    transform: translate(0, 0);
+  }
+  93% {
+    transform: translate(-2px, 1px);
+  }
+  95% {
+    transform: translate(2px, -1px);
+  }
+  97% {
+    transform: translate(-1px, -1px);
+  }
+}
+
+.animate-screen-glitch {
+  animation: screen-glitch 4.5s steps(2, end) infinite;
+}
+
+@keyframes chromatic-shift {
+  0%,
+  100% {
+    text-shadow:
+      2px 0 0 rgba(255, 0, 170, 0.5),
+      -2px 0 0 rgba(0, 240, 255, 0.45);
+  }
+  50% {
+    text-shadow:
+      -1px 0 0 rgba(255, 0, 170, 0.55),
+      3px 0 0 rgba(0, 240, 255, 0.4);
+  }
+}
+
+.animate-chromatic-text {
+  animation: chromatic-shift 2.8s ease-in-out infinite;
+}
