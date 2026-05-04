@@ -7,7 +7,7 @@ import { config } from "@/lib/wagmi/config";
 import { Providers } from "@/components/providers";
 
 const site =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://game-over-screen.local";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://game-over-screen.vercel.app";
 const baseAppId = process.env.NEXT_PUBLIC_BASE_APP_ID ?? "";
 
 const orbitron = Orbitron({
